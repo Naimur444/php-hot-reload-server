@@ -1,0 +1,213 @@
+{
+  "name": "php-hot-reload-server",
+  "displayName": "PHP Hot Reload Server",
+  "description": "A VSCode extension to serve PHP files with hot reload functionality",
+  "version": "1.0.0",
+  "publisher": "Naimur-Rahman",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Naimur444/php-hot-reload-server"
+  },
+  "bugs": {
+    "url": "https://github.com/Naimur444/php-hot-reload-server/issues"
+  },
+  "homepage": "https://github.com/Naimur444/php-hot-reload-server#readme",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "php",
+    "server",
+    "hot reload",
+    "development",
+    "live reload"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "phpHotReload.startServer",
+        "title": "Start PHP Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.stopServer",
+        "title": "Stop PHP Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.restartServer",
+        "title": "Restart PHP Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.openInBrowser",
+        "title": "Open in Browser",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.start",
+        "title": "Start Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.stop",
+        "title": "Stop Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.restart",
+        "title": "Restart Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.openBrowser",
+        "title": "Open in Browser",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.showLogs",
+        "title": "Show Logs",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.toggle",
+        "title": "Toggle Server",
+        "category": "PHP Hot Reload"
+      },
+      {
+        "command": "phpHotReload.statusBar.showMenu",
+        "title": "Show Menu",
+        "category": "PHP Hot Reload"
+      }
+    ],
+    "configuration": {
+      "title": "PHP Hot Reload Server",
+      "properties": {
+        "phpHotReload.host": {
+          "type": "string",
+          "default": "localhost",
+          "description": "Host for the PHP development server"
+        },
+        "phpHotReload.port": {
+          "type": "number",
+          "default": 8000,
+          "description": "Port for the PHP development server"
+        },
+        "phpHotReload.documentRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Document root for the PHP server (relative to workspace root). Leave empty to use workspace root."
+        },
+        "phpHotReload.phpPath": {
+          "type": "string",
+          "default": "php",
+          "description": "Path to PHP executable"
+        },
+        "phpHotReload.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start server when opening PHP files"
+        },
+        "phpHotReload.hotReloadPort": {
+          "type": "number",
+          "default": 8001,
+          "description": "Port for the hot reload WebSocket server"
+        },
+        "phpHotReload.watchPatterns": {
+          "type": "array",
+          "default": [
+            "**/*.php",
+            "**/*.html",
+            "**/*.css",
+            "**/*.js"
+          ],
+          "description": "File patterns to watch for changes"
+        },
+        "phpHotReload.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/vendor/**",
+            "**/.git/**"
+          ],
+          "description": "File patterns to exclude from watching"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "phpHotReload.startServer",
+          "when": "resourceExtname == .php",
+          "group": "phpHotReload"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "phpHotReload.openInBrowser",
+          "when": "resourceExtname == .php",
+          "group": "phpHotReload"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "phpHotReload.statusBar.start",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.stop",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.restart",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.openBrowser",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.showLogs",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.toggle",
+          "when": "false"
+        },
+        {
+          "command": "phpHotReload.statusBar.showMenu",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "node package-extension.js"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^4.9.4",
+    "vsce": "^1.95.1"
+  },
+  "dependencies": {
+    "ws": "^8.14.0"
+  }
+}
